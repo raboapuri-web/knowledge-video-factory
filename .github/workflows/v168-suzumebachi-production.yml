@@ -170,7 +170,7 @@ jobs:
           retention-days: 30
           compression-level: 0
 
-# V168 launch trigger: [render-v168] approved 10-card, 108-scene package.
+# V168 launch trigger: [render-v168] retry after finalizer adaptation fix.
 
 
 
