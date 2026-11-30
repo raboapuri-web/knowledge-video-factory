@@ -15,37 +15,41 @@ def replace_required(source, old, new, label):
 def main():
     global CHAPTERS
     import re
-    lines=(BASE/"chapter_cards.txt").read_text(encoding="utf-8-sig").splitlines()
-    if lines != ["プロローグ","第1章 生命はどこから始まったのか","第2章 人間はなぜ生き残ったのか","第3章 背骨はどこから来たのか","第4章 五つの目を持つ生物はどこへ消えたのか","第5章 タコとイカはなぜ賢いのか","第6章 大人になれない寄生虫の謎","エピローグ"]: raise SystemExit("V168 chapter card titles mismatch")
-    CHAPTERS=[("prologue",lines[0],"P")]
-    for i in range(1,7):
-        match=re.match(r"^第\s*([0-9０-９]+)\s*章[\s｜|：:　]*",lines[i])
-        if not match or int(match.group(1))!=i: raise SystemExit(f"invalid chapter card {i}: {lines[i]}")
-        CHAPTERS.append((f"chapter{i}",lines[i][match.end():].strip(),str(i)))
-    CHAPTERS.append(("epilogue",lines[7],"E"))
     board=json.loads((BASE/"board.json").read_text(encoding="utf-8"))
-    scenes=[dict(s,id=s["scene_id"],narration=s["narration_text"],board_id=("P" if s["chapter_id"]=="C00" else "E" if s["chapter_id"]=="C07" else str(int(s["chapter_id"][1:])))+"-"+s["scene_id"]) for s in board["scenes"]]
+    card_records=board.get("chapter_cards",[])
+    lines=[x.strip() for x in (BASE/"chapter_cards.txt").read_text(encoding="utf-8-sig").splitlines() if x.strip()]
+    if len(card_records)!=len(lines) or len(card_records)!=10:
+        raise SystemExit(f"V168 requires matching 10 chapter cards in board.json and chapter_cards.txt; board={len(card_records)}, file={len(lines)}")
+    CHAPTERS=[]
+    for i,(card,line) in enumerate(zip(card_records,lines)):
+        chapter_id=card.get("id")
+        title=card.get("title","").strip()
+        if chapter_id!=f"C{i:02d}" or not title or title!=line:
+            raise SystemExit(f"chapter card mismatch at index {i}: board_id={chapter_id!r}, board_title={title!r}, file_title={line!r}")
+        slug="prologue" if i==0 else "epilogue" if i==len(card_records)-1 else f"chapter{i}"
+        CHAPTERS.append((slug,title,chapter_id))
+    scenes=[dict(s,id=s["scene_id"],narration=s["narration_text"],chapter_id=s["chapter_id"]) for s in board["scenes"]]
     n=len(scenes)
     if not n: raise SystemExit("empty board")
     last=f"S{n:03d}"
     expected=[f"S{i:03d}" for i in range(1,len(scenes)+1)]
     if [s.get("id") for s in scenes] != expected:
         raise SystemExit(f"board must contain S001-{last} exactly once in order")
-    chapter_by_prefix={prefix:(cid,title) for cid,title,prefix in CHAPTERS}
-    grouped={cid:[] for cid,_,_ in CHAPTERS}
+    chapter_by_id={chapter_id:(slug,title) for slug,title,chapter_id in CHAPTERS}
+    grouped={slug:[] for slug,_,_ in CHAPTERS}
     for scene in scenes:
-        prefix=str(scene.get("board_id","")).split("-",1)[0]
-        if prefix not in chapter_by_prefix:
-            raise SystemExit(f"{scene['id']}: invalid chapter prefix {prefix!r}")
-        cid,_=chapter_by_prefix[prefix]
-        grouped[cid].append(int(scene["id"][1:]))
+        chapter_id=scene.get("chapter_id")
+        if chapter_id not in chapter_by_id:
+            raise SystemExit(f"{scene['id']}: invalid chapter_id {chapter_id!r}")
+        slug,_=chapter_by_id[chapter_id]
+        grouped[slug].append(int(scene["id"][1:]))
     ranges=[]
-    for cid,title,_ in CHAPTERS:
-        nums=grouped[cid]
+    for slug,title,_ in CHAPTERS:
+        nums=grouped[slug]
         if not nums or nums != list(range(min(nums),max(nums)+1)):
-            raise SystemExit(f"{cid}: chapter scenes must be non-empty and contiguous")
-        ranges.append((cid,min(nums),max(nums)))
-    covered=[n for _,start,end in ranges for n in range(start,end+1)]
+            raise SystemExit(f"{slug}: chapter scenes must be non-empty and contiguous")
+        ranges.append((slug,min(nums),max(nums)))
+    covered=[num for _,start_num,end_num in ranges for num in range(start_num,end_num+1)]
     if covered != list(range(1,len(scenes)+1)):
         raise SystemExit(f"chapter mapping must cover S001-{last} in chapter order")
 
@@ -56,7 +60,7 @@ def main():
       "scenes":[{"id":s["id"],"script":s["narration"],"motion":s["motion"],"image_count":1,"tts_reading_watch":True} for s in scenes],
       "chapters":[{"id":cid,"title":title,"start":start,"end":end,"scene_count":end-start+1}
                   for (cid,title,_),(cid2,start,end) in zip(CHAPTERS,ranges)],
-      "chapter_cards":[{"id":f"T{i+1:03d}","chapter":ranges[i][0],"title":CHAPTERS[i][1]} for i in range(8)]
+      "chapter_cards":[{"id":f"T{i+1:03d}","chapter":ranges[i][0],"title":CHAPTERS[i][1]} for i in range(len(CHAPTERS))]
     }
     (RUNTIME/"content/board.json").write_text(json.dumps(compat,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
@@ -72,7 +76,7 @@ def main():
     card_spec["project"]="V168 ガチで眠れなくなる「生物進化」の謎６選"
     card_spec["typing"]["sfx_file"]="../../../v153/format_v2/audio/type_key.wav"
     card_spec["cards"]=[
-      {"chapter":cid,"label":("" if i in (0,7) else f"第{i}章"),
+      {"chapter":cid,"label":("" if i in (0,len(CHAPTERS)-1) else f"第{i}章"),
        "title":title,"background_file":"../../assets/chapter_card_bg.png"}
       for i,(cid,title,_) in enumerate(CHAPTERS)
     ]
@@ -166,21 +170,21 @@ def main():
 
     src=(V154/"scripts/finalize.py").read_text(encoding="utf-8")
     replacements=[
-      ('EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,91)]','EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,143)]'),
+      ('EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,91)]','EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,n+1)]'),
       ('v154-{chapter}.mp4','v168-{chapter}.mp4'),
       ('{"S018","S028","S032","S057"}','set()'),
-      ('v154-pond-recovery-final.mp4','v168-evolution-mysteries-final.mp4'),
+      ('v154-pond-recovery-final.mp4','v168-suzumebachi-final.mp4'),
       ('v154-contact-sheet.jpg','v168-contact-sheet.jpg'),
       ('v154-chapter-cards-contact-sheet.jpg','v168-chapter-cards-contact-sheet.jpg'),
-      ('len(thumbs)==90','len(thumbs)==142'),
+      ('len(thumbs)==90','len(thumbs)==n'),
       ('scene_contact_sheet_90_frames','scene_contact_sheet_142_frames'),
       ('"video_id":"v154","title":"池の水をぜんぶ抜いた。その後、池はどうなったのか？"',
        '"video_id":"v168","title":"ガチで眠れなくなる「生物進化」の謎６選"'),
-      ('"image_source":"assets/final/S001.jpg-S090.jpg only"',
-       '"image_source":"assets/final/S001.jpg-S142.jpg only"'),
+      ('"image_source":"assets/final/S001.jpg-S108.jpg only"',
+       '"image_source":"assets/final/S001.jpg-S108.jpg only"'),
       ('"special_blur_background_scenes":["S018","S028","S032","S057"]',
        '"special_blur_background_scenes":[]'),
-      ('"scene_count_90":len(all_scenes)==90','"scene_count_142":len(all_scenes)==142'),
+      ('"scene_count_90":len(all_scenes)==90','"scene_count_dynamic":len(all_scenes)==142'),
       ('"blur_layout_targets_exactly_four"','"blur_layout_targets_none"'),
       ('expected=elapsed','expected=elapsed+20.0'),
       ('Expected S001-S090 exactly once','Expected S001-S142 exactly once'),
@@ -190,7 +194,7 @@ def main():
     for old,new in replacements:
         if old not in src: raise RuntimeError(f"finalizer source fragment missing: {old}")
         src=src.replace(old,new)
-    src=src.replace("S090","S142").replace("expected_s090","expected_s142")
+    src=src.replace("S090","S142").replace("expected_s108","expected_s108")
 
     # Use precisely the same normalization as the synthesis and chapter QA.
     src=src.replace("import argparse, json, os, subprocess","import argparse, json, os, subprocess, re")
@@ -204,9 +208,9 @@ def main():
         '    if not last_scene_complete: raise RuntimeError(f"S142 completion check failed: scene={last_voice.get(\'scene\')}, text_match={last_voice.get(\'narration_text\')==expected_s142}, caption_match={re.sub(chr(92)+\'s+\',\'\',caption_text)==re.sub(chr(92)+\'s+\',\'\',expected_s142)}, caption_end={last_caption_end}, audio_duration={last_audio_duration}")')
 
     src=src.replace('CHAPTERS=["prologue","chapter1","chapter2","chapter3","chapter4","chapter5","chapter6","epilogue"]','CHAPTERS='+repr([x[0] for x in CHAPTERS]))
-    src=src.replace("chapter_card_count_8","chapter_card_count_8").replace("chapter_card_contact_sheet_8_frames","chapter_card_contact_sheet_8_frames").replace('if x["kind"]=="chapter_card")==8','if x["kind"]=="chapter_card")==8').replace("len(card_thumbs)==8","len(card_thumbs)==8").replace("9*132","9*132").replace("2*298","2*298").replace("chr(83)+chr(48)+chr(57)+chr(48)",repr("S142"))
-    src=src.replace('final=out/"v168-evolution-mysteries-final.mp4"',
-                    'main=out/"v168-main.mp4"'+chr(10)+'    final=out/"v168-evolution-mysteries-final.mp4"')
+    src=src.replace("chapter_card_count_10","chapter_card_count_8").replace("chapter_card_contact_sheet_10_frames","chapter_card_contact_sheet_8_frames").replace('if x["kind"]=="chapter_card")==8','if x["kind"]=="chapter_card")==8').replace("len(card_thumbs)==10","len(card_thumbs)==8").replace("11*132","9*132").replace("2*298","2*298").replace("chr(83)+chr(48)+chr(57)+chr(48)",repr("S142"))
+    src=src.replace('final=out/"v168-suzumebachi-final.mp4"',
+                    'main=out/"v168-main.mp4"'+chr(10)+'    final=out/"v168-suzumebachi-final.mp4"')
     marker='    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(final)])'
     if marker not in src: raise RuntimeError("finalizer concat marker not found")
     add="\n".join([
@@ -222,6 +226,6 @@ def main():
                     '"scene_count":len(all_scenes),"chapter_card_count":len(card_thumbs),"end_card_duration_seconds":20,')
     src=src.replace("range(1,143)",f"range(1,{n+1})").replace("S142",last).replace("s142",last.lower()).replace("==142",f"=={n}").replace("scene_count_142",f"scene_count_{n}").replace("scene_contact_sheet_142_frames",f"scene_contact_sheet_{n}_frames")
     (RUNTIME/"scripts/finalize.py").write_text(src,encoding="utf-8")
-    print(json.dumps({"runtime":"shared/v168/runtime","scenes":n,"chapters":8},ensure_ascii=False))
+    print(json.dumps({"runtime":"shared/v168/runtime","scenes":n,"chapters":len(CHAPTERS)},ensure_ascii=False))
 
 if __name__=="__main__": main()
