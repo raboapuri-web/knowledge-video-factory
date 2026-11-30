@@ -25,4 +25,4 @@ chapter_ids={x["id"] for x in cards}
 assert all(x.get("chapter_id") in chapter_ids for x in s), "scene references unknown chapter_id"
 assert [x["chapter_id"] for x in s]==sorted([x["chapter_id"] for x in s], key=lambda cid:int(cid[1:])), "scene chapters must be in chapter order"
 assert len({x["chapter_id"] for x in s})==len(cards), "every chapter card must have at least one scene"
-print(json.dumps({"passed":True,"scenes":len(s),"blur":[],"chapters":8}))
+print(json.dumps({"passed":True,"scenes":len(s),"blur":[],"chapters":len(cards)}))
