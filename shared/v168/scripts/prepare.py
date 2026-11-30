@@ -169,62 +169,53 @@ def main():
       json.dumps(motion_map,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
     src=(V154/"scripts/finalize.py").read_text(encoding="utf-8")
-    replacements=[
-      ('EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,91)]','EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,n+1)]'),
+    # Adapt the proven finalizer to the actual V168 board dimensions and chapter map.
+    substitutions=[
+      ('CHAPTERS=["prologue","chapter1","chapter2","chapter3","chapter4","chapter5","chapter6","epilogue"]',
+       'CHAPTERS='+repr([x[0] for x in CHAPTERS])),
+      ('EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,91)]',
+       'EXPECTED_SCENES=[f"S{i:03d}" for i in range(1,109)]'),
       ('v154-{chapter}.mp4','v168-{chapter}.mp4'),
       ('{"S018","S028","S032","S057"}','set()'),
+      ('Expected S001-S090 exactly once','Expected S001-S108 exactly once'),
+      ('S090 must use single_image_full_frame','S108 must use single_image_full_frame'),
+      ('expected_s090=next(x["script"] for x in board["scenes"] if x["id"]=="S090")',
+       'expected_last=next(x["script"] for x in board["scenes"] if x["id"]=="S108")'),
+      ('last_voice.get("scene")=="S090" and last_voice.get("narration_text")==expected_s090',
+       'last_voice.get("scene")=="S108" and last_voice.get("narration_text")==expected_last'),
+      ('S090 final narration/caption completion check failed','S108 final narration/caption completion check failed'),
       ('v154-pond-recovery-final.mp4','v168-suzumebachi-final.mp4'),
-      ('v154-contact-sheet.jpg','v168-contact-sheet.jpg'),
-      ('v154-chapter-cards-contact-sheet.jpg','v168-chapter-cards-contact-sheet.jpg'),
-      ('len(thumbs)==90','len(thumbs)==n'),
-      ('scene_contact_sheet_90_frames','scene_contact_sheet_142_frames'),
+      ('"scene_count_90":len(all_scenes)==90','"scene_count_108":len(all_scenes)==len(EXPECTED_SCENES)'),
+      ('"chapter_card_count_8":sum(1 for x in timeline if x["kind"]=="chapter_card")==8',
+       '"chapter_card_count_10":sum(1 for x in timeline if x["kind"]=="chapter_card")==len(CHAPTERS)'),
+      ('"scene_order_S001_to_S090":all_scenes==EXPECTED_SCENES','"scene_order_all":all_scenes==EXPECTED_SCENES'),
+      ('"final_scene_S090_complete":last_scene_complete','"final_scene_complete":last_scene_complete'),
+      ('"blur_layout_targets_exactly_four":actual_blur==expected_blur','"blur_layout_targets_none":actual_blur==expected_blur'),
+      ('"S090_full_frame_single_image":scene_layouts.get("S090")=="single_image_full_frame"',
+       '"S108_full_frame_single_image":scene_layouts.get("S108")=="single_image_full_frame"'),
+      ('len(thumbs)==90','len(thumbs)==len(EXPECTED_SCENES)'),
+      ('"scene_contact_sheet_90_frames"','"scene_contact_sheet_all_frames"'),
+      ('"v154-contact-sheet.jpg"','"v168-contact-sheet.jpg"'),
+      ('"v154-chapter-cards-contact-sheet.jpg"','"v168-chapter-cards-contact-sheet.jpg"'),
+      ('"chapter_card_contact_sheet_8_frames"','"chapter_card_contact_sheet_10_frames"'),
+      ('len(card_thumbs)==8','len(card_thumbs)==len(CHAPTERS)'),
+      ('2*298','3*298'),
       ('"video_id":"v154","title":"池の水をぜんぶ抜いた。その後、池はどうなったのか？"',
        '"video_id":"v168","title":"ガチで眠れなくなる「生物進化」の謎６選"'),
-      ('"image_source":"assets/final/S001.jpg-S108.jpg only"',
+      ('"image_source":"assets/final/S001.jpg-S090.jpg only"',
        '"image_source":"assets/final/S001.jpg-S108.jpg only"'),
-      ('"special_blur_background_scenes":["S018","S028","S032","S057"]',
-       '"special_blur_background_scenes":[]'),
-      ('"scene_count_90":len(all_scenes)==90','"scene_count_dynamic":len(all_scenes)==142'),
-      ('"blur_layout_targets_exactly_four"','"blur_layout_targets_none"'),
-      ('expected=elapsed','expected=elapsed+20.0'),
-      ('Expected S001-S090 exactly once','Expected S001-S142 exactly once'),
-      ('S090 must use single_image_full_frame','S142 must use single_image_full_frame'),
-      ('S090 final narration/caption completion check failed','S142 final narration/caption completion check failed'),
+      ('"special_blur_background_scenes":["S018","S028","S032","S057"]','"special_blur_background_scenes":[]'),
+      ('S090','S108'),
+      ('s090','s108')
     ]
-    for old,new in replacements:
-        if old not in src: raise RuntimeError(f"finalizer source fragment missing: {old}")
+    for old,new in substitutions:
+        if old not in src:
+            raise RuntimeError(f"finalizer source fragment missing: {old}")
         src=src.replace(old,new)
-    src=src.replace("S090","S142").replace("expected_s108","expected_s108")
-
-    # Use precisely the same normalization as the synthesis and chapter QA.
-    src=src.replace("import argparse, json, os, subprocess","import argparse, json, os, subprocess, re")
-    src=src.replace('    expected_s142=next(x["script"] for x in board["scenes"] if x["id"]=="S142")',
-        '    raw_s142=next(x["script"] for x in board["scenes"] if x["id"]=="S142")'+chr(10)+
-        '    heading=re.compile(r"^\\s*##\\s*(?:プロローグ|第[0-9０-９]+章|エピローグ)(?:\\s*[｜|：:]\\s*|\\s+).+$")'+chr(10)+
-        '    expected_s142=re.sub(r"(?m)^##\\s*","",chr(10).join(line for line in raw_s142.splitlines() if not heading.match(line))).replace("**","").strip()')
-    src=src.replace('    if not last_scene_complete: raise RuntimeError("S142 final narration/caption completion check failed")',
-        '    caption_text="".join(c["text"] for c in last_voice.get("captions",[]))'+chr(10)+
-        '    last_scene_complete=last_scene_complete and re.sub(r"\\s+","",caption_text)==re.sub(r"\\s+","",expected_s142)'+chr(10)+
-        '    if not last_scene_complete: raise RuntimeError(f"S142 completion check failed: scene={last_voice.get(\'scene\')}, text_match={last_voice.get(\'narration_text\')==expected_s142}, caption_match={re.sub(chr(92)+\'s+\',\'\',caption_text)==re.sub(chr(92)+\'s+\',\'\',expected_s142)}, caption_end={last_caption_end}, audio_duration={last_audio_duration}")')
-
-    src=src.replace('CHAPTERS=["prologue","chapter1","chapter2","chapter3","chapter4","chapter5","chapter6","epilogue"]','CHAPTERS='+repr([x[0] for x in CHAPTERS]))
-    src=src.replace("chapter_card_count_10","chapter_card_count_8").replace("chapter_card_contact_sheet_10_frames","chapter_card_contact_sheet_8_frames").replace('if x["kind"]=="chapter_card")==8','if x["kind"]=="chapter_card")==8').replace("len(card_thumbs)==10","len(card_thumbs)==8").replace("11*132","9*132").replace("2*298","2*298").replace("chr(83)+chr(48)+chr(57)+chr(48)",repr("S142"))
-    src=src.replace('final=out/"v168-suzumebachi-final.mp4"',
-                    'main=out/"v168-main.mp4"'+chr(10)+'    final=out/"v168-suzumebachi-final.mp4"')
-    marker='    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(final)])'
-    if marker not in src: raise RuntimeError("finalizer concat marker not found")
-    add="\n".join([
-      '    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(main)])',
-      '    endcard=out/"end-card.mp4"',
-      '    run(["ffmpeg","-y","-loglevel","error","-loop","1","-framerate","30","-i",str(ROOT.parent/"assets"/"end_card.png"),"-f","lavfi","-i","anullsrc=channel_layout=mono:sample_rate=48000","-t","20","-vf","scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p","-r","30","-fps_mode","cfr","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-ar","48000","-ac","1","-shortest","-movflags","+faststart",str(endcard)])',
-      '    fc=out/"concat-with-endcard.txt"',
-      '    fc.write_text("file \'"+str(main.resolve())+"\'"+chr(10)+"file \'"+str(endcard.resolve())+"\'"+chr(10),encoding="utf-8")',
-      '    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(fc),"-c","copy","-movflags","+faststart",str(final)])'
-    ])
-    src=src.replace(marker,add)
-    src=src.replace('"scene_count":len(all_scenes),"chapter_card_count":len(card_thumbs),',
-                    '"scene_count":len(all_scenes),"chapter_card_count":len(card_thumbs),"end_card_duration_seconds":20,')
-    src=src.replace("range(1,143)",f"range(1,{n+1})").replace("S142",last).replace("s142",last.lower()).replace("==142",f"=={n}").replace("scene_count_142",f"scene_count_{n}").replace("scene_contact_sheet_142_frames",f"scene_contact_sheet_{n}_frames")
+    src=src.replace("expected=elapsed","expected=elapsed+20.0")
+    src=src.replace('    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(final)])',
+                    '    main=out/"v168-main.mp4"\n    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(main)])\n    endcard=out/"end-card.mp4"\n    run(["ffmpeg","-y","-loglevel","error","-loop","1","-framerate","30","-i",str(ROOT.parent/"assets"/"end_card.png"),"-f","lavfi","-i","anullsrc=channel_layout=mono:sample_rate=48000","-t","20","-vf","scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p","-r","30","-fps_mode","cfr","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-ar","48000","-ac","1","-shortest","-movflags","+faststart",str(endcard)])\n    endcard_concat=out/"concat-with-endcard.txt"\n    endcard_concat.write_text("file \'"+str(main.resolve())+"\'\\nfile \'"+str(endcard.resolve())+"\'\\n",encoding="utf-8")\n    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(endcard_concat),"-c","copy","-movflags","+faststart",str(final)])');
+    src=src.replace('"chapter_card_count":len(card_thumbs),','"chapter_card_count":len(card_thumbs),"end_card_duration_seconds":20,')
     (RUNTIME/"scripts/finalize.py").write_text(src,encoding="utf-8")
     print(json.dumps({"runtime":"shared/v168/runtime","scenes":n,"chapters":len(CHAPTERS)},ensure_ascii=False))
 
