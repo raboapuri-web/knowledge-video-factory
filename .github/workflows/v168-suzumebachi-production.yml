@@ -3,7 +3,7 @@ name: V168 Suzumebachi — format v2 production
 on:
   workflow_dispatch:
   push:
-    branches: [v168-suzumebachi-production-20261127]
+    branches: [v168-suzumebachi-production-20261130]
     paths: ['.github/workflows/v168-suzumebachi-production.yml']
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   preflight:
-    if: ${{ github.ref == 'refs/heads/v168-suzumebachi-production-20261127' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render-v168]')) }}
+    if: ${{ github.ref == 'refs/heads/v168-suzumebachi-production-20261130' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render-v168]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
