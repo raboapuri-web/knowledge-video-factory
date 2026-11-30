@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        chapter: [prologue, chapter1, chapter2, chapter3, chapter4, chapter5, chapter6, epilogue]
+        chapter: [prologue, chapter1, chapter2, chapter3, chapter4, chapter5, chapter6, chapter7, chapter8, epilogue]
     env:
       CHAPTER: ${{ matrix.chapter }}
       VOICEVOX_URL: http://127.0.0.1:50021
@@ -154,7 +154,7 @@ jobs:
             shared/v168/runtime/output/CREDITS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --title "考える夜｜ガチで眠れなくなる「生物進化」の謎６選" \
-            --notes "8 typed chapter cards, and a silent 20-second end card. 1920x1080, 30fps, H.264/AAC, VOICEVOX:青山龍星 (speaker_id 13, speed 1.10). Smooth full-frame motion interpolation. No blurred-background scenes. No BGM; mixed locally by Muse." \
+            --notes "10 typed chapter cards, and a silent 20-second end card. 1920x1080, 30fps, H.264/AAC, VOICEVOX:青山龍星 (speaker_id 13, speed 1.10). Smooth full-frame motion interpolation. No blurred-background scenes. No BGM; mixed locally by Muse." \
             --latest
       - uses: actions/upload-artifact@v4
         with:
