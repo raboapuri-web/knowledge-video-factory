@@ -206,7 +206,6 @@ def main():
        '"image_source":"assets/final/S001.jpg-S108.jpg only"'),
       ('"special_blur_background_scenes":["S018","S028","S032","S057"]','"special_blur_background_scenes":[]'),
       ('S090','S108'),
-      ('s090','s108')
     ]
     for old,new in substitutions:
         if old not in src:
