@@ -65,7 +65,7 @@ def main():
     (RUNTIME/"content/board.json").write_text(json.dumps(compat,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
     credits=(BASE/"credits_generated.txt").read_text(encoding="utf-8")
-    (RUNTIME/"assets/ASSET_MANIFEST.md").write_text("# V169 generated asset credits\n\n"+credits+"\n",encoding="utf-8")
+    (BASE/"assets/final/ASSET_MANIFEST.md").write_text("# V169 generated asset credits\n\n"+credits+"\n",encoding="utf-8")
     final_assets=RUNTIME/"assets/final"
     if final_assets.is_symlink() or final_assets.exists():
         if final_assets.is_symlink(): final_assets.unlink()
