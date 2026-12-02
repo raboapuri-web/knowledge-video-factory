@@ -183,3 +183,5 @@ jobs:
 # Package registration and explicit launch are separate steps.
 
 # Launch approved V169 production package (2026-12-01).
+
+# Retry V169 production after asset manifest path correction (2026-12-02).
