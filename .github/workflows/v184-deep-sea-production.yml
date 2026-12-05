@@ -190,3 +190,4 @@ jobs:
 
 # V184 preparation only; explicit launch follows.
 # V184 package registered; approved rendering launch.
+# Re-render after restoring the shared V154 runtime dependencies.
