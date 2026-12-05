@@ -186,6 +186,7 @@ jobs:
           compression-level: 0
 
 # Package registration and explicit launch are separate steps.
+# Keep shared V154 runtime templates and shared motion QA sources in this branch.
 
 # V184 preparation only; explicit launch follows.
 # V184 package registered; approved rendering launch.

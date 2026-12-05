@@ -11,6 +11,26 @@ from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
 RUNTIME=BASE/"runtime"
 V154=BASE.parent/"v154"
+# These shared V154 runtime templates and shared motion QA modules are required
+# inputs for building this package's self-contained runtime directory.
+TEMPLATE_FILES = [
+    V154/"format_v2/config/chapter_card_spec.json",
+    V154/"format_v2/scripts/render_chapter_card.py",
+    V154/"scripts/finalize.py",
+    V154/"scripts/install_media_tools.sh",
+    V154/"scripts/render_chapter.py",
+    V154/"scripts/synth.py",
+    V154/"scripts/validate_chapter_narration.py",
+    BASE.parent/"motion/continuous_motion.py",
+    BASE.parent/"motion/continuous_motion_qa.py",
+    BASE.parent/"v153/format_v2/audio/type_key.wav",
+]
+def validate_template_sources():
+    missing = [str(path.relative_to(BASE.parent)) for path in TEMPLATE_FILES if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(
+            "V184 runtime template dependencies are missing from the repository: " + ", ".join(missing)
+        )
 CHAPTERS=[]
 def replace_required(source, old, new, label):
     if old not in source:
@@ -19,6 +39,7 @@ def replace_required(source, old, new, label):
 
 def main():
     global CHAPTERS
+    validate_template_sources()
     import re
     board=json.loads((BASE/"board.json").read_text(encoding="utf-8"))
     VID=board["video_id"].lower()
