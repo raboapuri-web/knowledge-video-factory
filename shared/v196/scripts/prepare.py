@@ -128,7 +128,7 @@ def main():
       "            else:",
       "                window_seconds=26.0/FPS",
       "                starts=[float(item[\"start\"])+max(0.15,duration*p-window_seconds/2) for p in (0.20,0.50,0.80)]",
-      "                last_start=float(item[\"end\"])-window_seconds-0.15",
+      "                last_start=min(float(item[\"end\"])-window_seconds-0.15,video_duration-window_seconds-0.15)",
       "                starts=sorted(set(round(min(x,last_start),4) for x in starts))",
       "                windows=[]",
       "                for start in starts:",
@@ -139,6 +139,14 @@ def main():
       ""
     ])
     qt=qt[:qstart]+qa_block+qt[qend:]
+    # Measure the real video stream duration; the finalizer's audio timeline can
+    # run slightly longer than the concatenated 30fps video stream.
+    qt=qt.replace(
+      "    records = []\\n    failures = []",
+      "    video_fps = float(cap.get(cv2.CAP_PROP_FPS) or FPS)\\n"
+      "    video_duration = float(cap.get(cv2.CAP_PROP_FRAME_COUNT)) / video_fps\\n"
+      "    records = []\\n    failures = []"
+    )
     # Allow up to two isolated near-held adjacent pairs in each 25-pair sample.
     qt=qt.replace("low <= 1","low <= 2")
     qa.write_text(qt,encoding="utf-8")
@@ -219,6 +227,10 @@ def main():
             raise RuntimeError(f"finalizer source fragment missing: {old}")
         src=src.replace(old,new.replace('{last}',last))
     src=src.replace("expected=elapsed","expected=elapsed+20.0")
+    # Audit the concatenated program before the static end card, and keep the
+    # final scene's sample windows inside the actual decoded video stream.
+    src=src.replace("continuous_motion_qa=audit_30fps_motion(final,timeline)",
+                    "continuous_motion_qa=audit_30fps_motion(main,timeline)")
     src=src.replace('    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(final)])',
                     '    main=out/"' + VID + '-main.mp4"\n    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(main)])\n    endcard=out/"end-card.mp4"\n    run(["ffmpeg","-y","-loglevel","error","-loop","1","-framerate","30","-i",str(ROOT.parent/"assets"/"end_card.png"),"-f","lavfi","-i","anullsrc=channel_layout=mono:sample_rate=48000","-t","20","-vf","scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p","-r","30","-fps_mode","cfr","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-ar","48000","-ac","1","-shortest","-movflags","+faststart",str(endcard)])\n    endcard_concat=out/"concat-with-endcard.txt"\n    endcard_concat.write_text("file \'"+str(main.resolve())+"\'\\nfile \'"+str(endcard.resolve())+"\'\\n",encoding="utf-8")\n    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(endcard_concat),"-c","copy","-movflags","+faststart",str(final)])');
     src=src.replace('"chapter_card_count":len(card_thumbs),','"chapter_card_count":len(card_thumbs),"end_card_duration_seconds":20,')
