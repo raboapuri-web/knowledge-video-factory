@@ -159,8 +159,8 @@ jobs:
           python - <<'PY'
           import os, re
           message = os.environ.get("HEAD_COMMIT_MESSAGE", "")
-          match = re.search(r"\\[finalize-v188:(\\d+)\\]", message)
-          run_id = match.group(1) if match else os.environ["CURRENT_RUN_ID"]
+          prefix = "[finalize-v188:"
+          run_id = message.split(prefix, 1)[1].split("]", 1)[0] if prefix in message else os.environ["CURRENT_RUN_ID"]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               print(f"run_id={run_id}", file=f)
           PY
