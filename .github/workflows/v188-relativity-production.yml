@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   preflight:
-    if: ${{ github.ref == 'refs/heads/v188-relativity' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render-v188]')) }}
+    if: ${{ github.ref == 'refs/heads/v188-relativity' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render-v188]') || contains(github.event.head_commit.message, '[finalize-v188:')) }}
     outputs:
       chapters: ${{ steps.matrix.outputs.chapters }}
     runs-on: ubuntu-24.04
@@ -120,7 +120,7 @@ jobs:
 
   finalize:
     needs: [preflight, chapter]
-    if: ${{ always() && needs.preflight.result == 'success' && needs.chapter.result == 'success' }}
+    if: ${{ always() && needs.preflight.result == 'success' && (needs.chapter.result == 'success' || (needs.chapter.result == 'skipped' && contains(github.event.head_commit.message, '[finalize-v188:'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -150,11 +150,27 @@ jobs:
           echo "$BIN_DIR" >> "$GITHUB_PATH"
           "$BIN_DIR/ffmpeg" -version | head -n 1
           "$BIN_DIR/ffprobe" -version | head -n 1
+      - name: Resolve source chapter artifact run
+        id: source
+        env:
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python - <<'PY'
+          import os, re
+          message = os.environ.get("HEAD_COMMIT_MESSAGE", "")
+          match = re.search(r"\\[finalize-v188:(\\d+)\\]", message)
+          run_id = match.group(1) if match else os.environ["CURRENT_RUN_ID"]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              print(f"run_id={run_id}", file=f)
+          PY
       - uses: actions/download-artifact@v4
         with:
           pattern: v188-segment-*
           path: shared/v188/runtime/segments
           merge-multiple: true
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ github.token }}
       - run: python shared/v188/runtime/scripts/finalize.py --segments-dir shared/v188/runtime/segments
       - name: Publish MP4 and QA evidence
         run: |
