@@ -142,10 +142,10 @@ def main():
     # Measure the real video stream duration; the finalizer's audio timeline can
     # run slightly longer than the concatenated 30fps video stream.
     qt=qt.replace(
-      "    records = []\\n    failures = []",
-      "    video_fps = float(cap.get(cv2.CAP_PROP_FPS) or FPS)\\n"
-      "    video_duration = float(cap.get(cv2.CAP_PROP_FRAME_COUNT)) / video_fps\\n"
-      "    records = []\\n    failures = []"
+      "    records = []\n    failures = []",
+      "    video_fps = float(cap.get(cv2.CAP_PROP_FPS) or FPS)\n"
+      "    video_duration = float(cap.get(cv2.CAP_PROP_FRAME_COUNT)) / video_fps\n"
+      "    records = []\n    failures = []"
     )
     # Allow up to two isolated near-held adjacent pairs in each 25-pair sample.
     qt=qt.replace("low <= 1","low <= 2")
