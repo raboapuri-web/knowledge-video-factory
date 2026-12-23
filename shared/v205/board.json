@@ -1,0 +1,1161 @@
+{
+ "video_id": "V205",
+ "title": "深海の熱水噴出孔に棲む、鉄壁の鎧を持つ巻貝スケーリーフット",
+ "format_version": 2,
+ "status": "board_only_pending_review",
+ "render_approved": false,
+ "voice": {
+  "engine": "VOICEVOX",
+  "name": "青山龍星",
+  "speaker_id": 13,
+  "speedScale": 1.1,
+  "reading_overrides": {
+   "少し": "すこし"
+  },
+  "apply_overrides_to": "synthesis_input_only",
+  "preserve_original_narration_and_subtitles": true
+ },
+ "video": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "motion_settings": {
+  "zoom_in": [
+   1,
+   1.2
+  ],
+  "zoom_out": [
+   1.2,
+   1
+  ],
+  "pan_scale": 1.2,
+  "pan_travel_fraction": 0.16666666666666666,
+  "interpolation": "every_frame",
+  "static_scale": 1,
+  "apply_to": "image_only"
+ },
+ "subtitle": {
+  "bottom_black_band_px": 130,
+  "color": "white",
+  "alignment": "center",
+  "exclude_chapter_titles": true
+ },
+ "asset_policy": {
+  "allowed": [
+   "Public Domain",
+   "CC0",
+   "verified compatible CC BY"
+  ],
+  "excluded": [
+   "CC BY-SA",
+   "NC",
+   "ND",
+   "All rights reserved",
+   "unverified"
+  ],
+  "verify_species": true,
+  "conceptual_images_not_documentary": true,
+  "generate_only_if_no_compatible_image": true
+ },
+ "end_card": {
+  "id": "END",
+  "chapter": "終了画面",
+  "duration_seconds": 20,
+  "narration": false,
+  "narration_text": "",
+  "subtitle": false,
+  "motion": "static",
+  "image_count": 1,
+  "image_instruction": "1920×1080、黒×金、本を読む三日月キャラクター。下段左右に16:9のおすすめ動画用金細枠2つ、右上に登録用金リング。文字は「考える夜」「今夜も、当たり前がひとつ減りました。」。",
+  "audio": "silent",
+  "bgm_postprocess": "Museがエピローグ曲を延長し終端3秒フェードアウト",
+  "search_query": ""
+ },
+ "chapter_cards": [
+  {
+   "id": "C00",
+   "chapter": "プロローグ",
+   "title": "プロローグ",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C01",
+   "chapter": "第1章｜深海で見つかった黒い巻貝",
+   "title": "第1章｜深海で見つかった黒い巻貝",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C02",
+   "chapter": "第2章｜世界で唯一の鉄をまとう巻貝",
+   "title": "第2章｜世界で唯一の鉄をまとう巻貝",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C03",
+   "chapter": "第3章｜硬さだけではない殻の三層構造",
+   "title": "第3章｜硬さだけではない殻の三層構造",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C04",
+   "chapter": "第4章｜カニのハサミにも耐える殻",
+   "title": "第4章｜カニのハサミにも耐える殻",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C05",
+   "chapter": "第5章｜海底で鉄の鎧を作る方法",
+   "title": "第5章｜海底で鉄の鎧を作る方法",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C06",
+   "chapter": "第6章｜鎧を必要とした深海の捕食者",
+   "title": "第6章｜鎧を必要とした深海の捕食者",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C07",
+   "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "title": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C08",
+   "chapter": "第8章｜巻貝とは思えない体の中身",
+   "title": "第8章｜巻貝とは思えない体の中身",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C09",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "title": "第9章｜食事を共生細菌に任せた動物",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C10",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "title": "第10章｜太古の遺伝子と鉄を作る技術",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C11",
+   "chapter": "第11章｜鉄壁の鎧でも守れないもの",
+   "title": "第11章｜鉄壁の鎧でも守れないもの",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  },
+  {
+   "id": "C12",
+   "chapter": "エピローグ",
+   "title": "エピローグ",
+   "duration_seconds": 4,
+   "narration": false,
+   "narration_text": "",
+   "subtitle": false,
+   "motion": "static",
+   "typing": {
+    "characters_per_second": 9,
+    "cursor": "▌",
+    "hold_seconds": 1,
+    "typing_sound": "shared/v153/format_v2/audio/type_key.wav"
+   },
+   "image_instruction": "黒×金の統一背景。本を読む三日月キャラクターを配置し章名をタイピング表示。",
+   "search_query": ""
+  }
+ ],
+ "scenes": [
+  {
+   "scene_id": "S001",
+   "chapter": "プロローグ",
+   "chapter_id": "C00",
+   "narration_text": "磁石にくっつく生き物がいると聞いて、巻貝を思い浮かべる人はまずいない。\n\n巻貝の体は柔らかく、その身を守っているのはカルシウムを主成分とする殻だ。",
+   "motion": "zoom_in",
+   "image_instruction": "浅い海の岩に付く、ごく普通の巻貝の殻のマクロ撮影風クローズアップ。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S002",
+   "chapter": "プロローグ",
+   "chapter_id": "C00",
+   "narration_text": "ところがインド洋の深海には、鉄を使って自分の体を覆ってしまった巻貝がいる。\n\nその名はスケーリーフット。\n\nしかも、この巻貝が暮らしているのは、海底から高温の熱水が噴き上がり、硫化水素が漂う場所だ。",
+   "motion": "pan_right",
+   "image_instruction": "インド洋の深海、熱水噴出孔のそばの岩にいる黒いスケーリーフット（鉄の鱗を持つ巻貝）。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S003",
+   "chapter": "プロローグ",
+   "chapter_id": "C00",
+   "narration_text": "生き物が避けそうな環境のど真ん中で、わざわざ暮らしている。\n\nこれだけ頑丈な鎧を持っているのなら、よほど恐ろしい天敵がいるに違いない。そう考えるのは自然だ。",
+   "motion": "zoom_out",
+   "image_instruction": "黒煙を上げる熱水噴出孔が立ち並ぶ、過酷な深海底の全景。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.4,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S004",
+   "chapter": "プロローグ",
+   "chapter_id": "C00",
+   "narration_text": "だが、この巻貝の鎧には、外敵から身を守ること以上に興味深い役割が隠されていた。",
+   "motion": "pan_left",
+   "image_instruction": "スケーリーフットの足を覆う鉄の鱗の質感が分かるクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 5.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S005",
+   "chapter": "第1章｜深海で見つかった黒い巻貝",
+   "chapter_id": "C01",
+   "narration_text": "2001年4月。インドから南へ約3,800キロメートル、マダガスカル島から東へ約2,200キロメートル離れた海域で、アメリカの調査船が無人探査機を使い、海底の調査を行っていた。",
+   "motion": "pan_down",
+   "image_instruction": "深海へ降下していく無人探査機（ROV）と調査船のイメージ。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S006",
+   "chapter": "第1章｜深海で見つかった黒い巻貝",
+   "chapter_id": "C01",
+   "narration_text": "目的地はインド洋深海の熱水活動域、カイレイフィールドである。\n\n水深は約2,700メートル。水圧は270気圧にも達し、太陽の光は一切届かない。",
+   "motion": "zoom_in",
+   "image_instruction": "探査機のライトだけが照らす、真っ暗な深海の闇。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.3,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S007",
+   "chapter": "第1章｜深海で見つかった黒い巻貝",
+   "chapter_id": "C01",
+   "narration_text": "そこには煙突のような構造物が立ち並び、黒い煙のようなものが次々、噴き出していた。ブラックスモーカーと呼ばれる熱水噴出孔だ。そこから噴き出す熱水は、摂氏400度にも達する。",
+   "motion": "static",
+   "image_instruction": "黒い煙のような熱水を噴き上げるブラックスモーカーの群れ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S008",
+   "chapter": "第1章｜深海で見つかった黒い巻貝",
+   "chapter_id": "C01",
+   "narration_text": "高圧の海水に閉ざされた暗闇の中に、高温で有毒な物質を含んだ熱水が流れ込む。人間の感覚でいえば、到底住みたいとは思えない場所だ。\n\nところが探査機が映し出した海底には、小さな巻貝の姿があった。",
+   "motion": "pan_right",
+   "image_instruction": "探査機のライトに照らされた海底で見つかった、小さな黒い巻貝。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.9,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S009",
+   "chapter": "第1章｜深海で見つかった黒い巻貝",
+   "chapter_id": "C01",
+   "narration_text": "ただ黒っぽいというだけではない。調べてみると、その体は磁石に引き寄せられる性質を持っていたのだ。",
+   "motion": "zoom_out",
+   "image_instruction": "鉄を含む黒い殻の質感が分かる、スケーリーフットのクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 7.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S010",
+   "chapter": "第2章｜世界で唯一の鉄をまとう巻貝",
+   "chapter_id": "C02",
+   "narration_text": "この巻貝は、一般的な巻貝とは明らかに異なる姿をしていた。\n\n殻の表面は鉄を含む鉱物で覆われ、殻から伸びる足には、硬い鱗が何枚も重なっている。",
+   "motion": "pan_up",
+   "image_instruction": "殻と鱗のある足が見える、スケーリーフットの全身像。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S011",
+   "chapter": "第2章｜世界で唯一の鉄をまとう巻貝",
+   "chapter_id": "C02",
+   "narration_text": "まるで中世の騎士が動きやすいように工夫された甲冑を着ているかのようだ。\n\n通常、巻貝が硬い殻の中から足を出せば、そこは外敵にさらされる柔らかい部分である。だが、この巻貝はその足まで装甲で覆ってしまった。",
+   "motion": "zoom_in",
+   "image_instruction": "瓦のように幾重にも重なり合う、足の鱗のマクロ撮影風クローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S012",
+   "chapter": "第2章｜世界で唯一の鉄をまとう巻貝",
+   "chapter_id": "C02",
+   "narration_text": "知られている動物の中で、鉄を骨格の重要な構成成分に用いている唯一の種である。\n\n和名はウロコフネタマガイ。鱗のある足という意味で、スケーリーフットと呼ばれる。",
+   "motion": "pan_right",
+   "image_instruction": "深海底の岩の上にいるスケーリーフットの全身像。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S013",
+   "chapter": "第2章｜世界で唯一の鉄をまとう巻貝",
+   "chapter_id": "C02",
+   "narration_text": "もちろん、金属の鉄そのものを加工して貼り付けているわけではない。硫化鉄という鉄と硫黄の化合物を利用しているのだ。\n\nそして、この鎧の面白いところは、鉄を含んでいるというだけではなかった。",
+   "motion": "zoom_out",
+   "image_instruction": "硫化鉄の結晶の微視的な質感を捉えた顕微鏡風イメージ。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S014",
+   "chapter": "第3章｜硬さだけではない殻の三層構造",
+   "chapter_id": "C03",
+   "narration_text": "2003年、スウェーデン自然史博物館のアンドレス・ウォーレンらによる報告をきっかけに、スケーリーフットの殻の構造にも注目が集まった。\n\nその殻は、性質の異なる三つの層で構成されている。",
+   "motion": "pan_left",
+   "image_instruction": "研究室でスケーリーフットの殻の標本を観察するイメージ（手元のみ）。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S015",
+   "chapter": "第3章｜硬さだけではない殻の三層構造",
+   "chapter_id": "C03",
+   "narration_text": "最も外側には硫化鉄の結晶を含む硬い防御層がある。その下には有機物でできた厚い中間層があり、最も内側には普通の巻貝の殻にも使われている炭酸カルシウムの層がある。",
+   "motion": "pan_down",
+   "image_instruction": "性質の異なる三つの層が重なる、殻の断面構造のCG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S016",
+   "chapter": "第3章｜硬さだけではない殻の三層構造",
+   "chapter_id": "C03",
+   "narration_text": "強い殻を作ろうと思えば、硬い材料をひたすら厚くすればよさそうなものだ。\n\nだが、スケーリーフットの殻には、あえて硬さの異なる材料が組み合わされている。",
+   "motion": "zoom_in",
+   "image_instruction": "分厚く硬そうなスケーリーフットの殻のクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.9,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S017",
+   "chapter": "第3章｜硬さだけではない殻の三層構造",
+   "chapter_id": "C03",
+   "narration_text": "外側で圧力を受け止め、中間層で衝撃を吸収し、内側の層で体を囲む。殻の強度は材料の硬さだけで決まるのではなく、それらをどのように組み合わせるかによっても変わるのだ。",
+   "motion": "static",
+   "image_instruction": "殻の断面に外からの圧力が加わる様子を示す概念CG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S018",
+   "chapter": "第4章｜カニのハサミにも耐える殻",
+   "chapter_id": "C04",
+   "narration_text": "2010年、マサチューセッツ工科大学のクリスティン・オルティス教授らの研究チームは、この殻の力学的な性質を調べた。\n\n使用したのは、ダイヤモンド製の先端を持つナノインデンターだ。",
+   "motion": "pan_right",
+   "image_instruction": "研究室の測定装置とスケーリーフットの殻サンプル（人物の顔はなし）。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.0,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S019",
+   "chapter": "第4章｜カニのハサミにも耐える殻",
+   "chapter_id": "C04",
+   "narration_text": "材料の表面に先端を押し付け、その変形の仕方から硬度や剛性を測定する装置である。\n\nさらに、得られたデータを使ってコンピューター上で殻を再現し、カニのハサミで押されたときのような力が加わる状況を解析した。",
+   "motion": "zoom_out",
+   "image_instruction": "ダイヤモンド製の針先が材料の表面に押し付けられるマクロCG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S020",
+   "chapter": "第4章｜カニのハサミにも耐える殻",
+   "chapter_id": "C04",
+   "narration_text": "そこで重要な役割を果たしていたのが、有機物からなる厚い中間層だった。この層は圧力が加わると変形し、受けたエネルギーを吸収して分散させていたのだ。\n\n単に変形しないことが強さなのではない。",
+   "motion": "pan_up",
+   "image_instruction": "圧力を受けて変形し、エネルギーを吸収する有機物の中間層の概念CG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S021",
+   "chapter": "第4章｜カニのハサミにも耐える殻",
+   "chapter_id": "C04",
+   "narration_text": "適度に変形することも、壊れないためには重要なのだ。\n\nしかも、防御されているのは殻だけではない。足には数百枚もの鱗が瓦のように重なり合っている。",
+   "motion": "zoom_in",
+   "image_instruction": "数百枚の鱗が瓦のように重なる足のクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S022",
+   "chapter": "第4章｜カニのハサミにも耐える殻",
+   "chapter_id": "C04",
+   "narration_text": "硬い甲冑のような外見を持ちながら、巻貝として体を動かすこともできる。硬さと柔軟性を両立した装甲である。",
+   "motion": "pan_right",
+   "image_instruction": "岩の上をゆっくり移動するスケーリーフットの全身像。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 7.6,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S023",
+   "chapter": "第5章｜海底で鉄の鎧を作る方法",
+   "chapter_id": "C05",
+   "narration_text": "では、スケーリーフットはどこから鎧の材料を手に入れているのか。\n\n答えは、すぐそばの熱水噴出孔にある。\n\n熱水には硫化水素が含まれている。",
+   "motion": "zoom_out",
+   "image_instruction": "熱水噴出孔から勢いよく噴き上がる熱水と泡の流れ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 9.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S024",
+   "chapter": "第5章｜海底で鉄の鎧を作る方法",
+   "chapter_id": "C05",
+   "narration_text": "これに由来する硫黄が鱗の内部に送り込まれ、そこへ海水中の鉄イオンが入り込む。\n\n鉄と硫黄が反応すると、硫化鉄のナノ粒子が形成される。この鉱物が足の鱗を覆い、鉄を含んだ装甲を作り上げるのだ。",
+   "motion": "pan_left",
+   "image_instruction": "鱗の内部で鉄と硫黄が反応し、硫化鉄の粒子が形成される微視的イメージ。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S025",
+   "chapter": "第5章｜海底で鉄の鎧を作る方法",
+   "chapter_id": "C05",
+   "narration_text": "ところが、スケーリーフットは必ずしも黒いとは限らない。\n\n発見されたカイレイフィールドは鉄が豊富で、そこに暮らす個体は黒っぽい。鉄の少ないソリティアフィールドでは、同じスケーリーフットでも白っぽくなる。",
+   "motion": "pan_down",
+   "image_instruction": "黒っぽい個体と白っぽい個体が並ぶ、スケーリーフットの2個体。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S026",
+   "chapter": "第5章｜海底で鉄の鎧を作る方法",
+   "chapter_id": "C05",
+   "narration_text": "そして鉄の供給量が中間的なロンチフィールドには、金色に近い個体がいる。\n\n外見が違うのは、周囲の熱水環境によって形成される鉱物が異なるためだ。\n\n黒い鎧を持つ個体がいるのは、黒い鎧が必要だからとは限らない。",
+   "motion": "zoom_in",
+   "image_instruction": "金色に近い色合いのスケーリーフットの個体。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S027",
+   "chapter": "第5章｜海底で鉄の鎧を作る方法",
+   "chapter_id": "C05",
+   "narration_text": "そこに鉄があるから、黒い鎧ができるという側面もあるのだ。",
+   "motion": "static",
+   "image_instruction": "黒い鎧のような殻を持つスケーリーフットのクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 4.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S028",
+   "chapter": "第6章｜鎧を必要とした深海の捕食者",
+   "chapter_id": "C06",
+   "narration_text": "もちろん、頑丈な鎧には防御の効果がある。\n\n熱水噴出孔には、ピモリンクスと呼ばれる肉食性の巻貝が暮らしている。他の巻貝を捕食する際には、毒針のような器官を使うという。",
+   "motion": "pan_right",
+   "image_instruction": "熱水噴出孔のそばにいる、肉食性の別の巻貝。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S029",
+   "chapter": "第6章｜鎧を必要とした深海の捕食者",
+   "chapter_id": "C06",
+   "narration_text": "一般的な巻貝の殻を貫くような毒針でも、スケーリーフットの鉄を含む装甲を貫通するのは難しいとされる。\n\n硬い鎧を発達させた理由を捕食者との関係に求めるのは、ごく自然な発想である。",
+   "motion": "zoom_out",
+   "image_instruction": "硬質な鉄の鱗と殻の装甲感が伝わるクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.9,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S030",
+   "chapter": "第6章｜鎧を必要とした深海の捕食者",
+   "chapter_id": "C06",
+   "narration_text": "だが、熱水噴出孔はもともと捕食者の脅威が比較的少ない環境とも考えられている。捕食者を避けるだけなら、ここまで特異な鎧を持つ必要があったのか。",
+   "motion": "pan_up",
+   "image_instruction": "捕食者の気配のない、静かな熱水噴出孔周辺の海底。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S031",
+   "chapter": "第6章｜鎧を必要とした深海の捕食者",
+   "chapter_id": "C06",
+   "narration_text": "強力な装甲があるからといって、それが最初から装甲として進化したことにはならない。\n\n注目すべきなのは、巻貝が何に襲われているかだけではなく、その体の中に何が蓄積されているかだった。",
+   "motion": "zoom_in",
+   "image_instruction": "殻と柔らかい体のコントラストが分かる、スケーリーフットの側面クローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S032",
+   "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "chapter_id": "C07",
+   "narration_text": "2006年、鈴木洋平博士らの研究チームは、スケーリーフットの鱗に含まれる硫化鉄の形成に、体内の硫黄化合物が関わる可能性を示した。\n\nここで鍵を握るのが、スケーリーフットの体内に暮らす共生細菌である。",
+   "motion": "pan_right",
+   "image_instruction": "顕微鏡で鱗のサンプルを観察する研究のイメージ（人物の顔はなし）。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S033",
+   "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "chapter_id": "C07",
+   "narration_text": "細菌は硫化水素を酸化してエネルギーを得ている。だが、その代謝に伴って生じる硫黄化合物は、巻貝の体内にとどまれば有害になり得る。\n\nそこで硫黄を鱗へ送り出し、外から入り込んだ鉄と結合させる。",
+   "motion": "zoom_out",
+   "image_instruction": "暗闇で淡く光る共生細菌のコロニーの微視的イメージ。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S034",
+   "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "chapter_id": "C07",
+   "narration_text": "すると、硫黄は硫化鉄という鉱物になって鱗の中に固定される。\n\nつまり、あの鎧には、体内で生じる有害な物質を処理する仕組みとしての側面があったのだ。",
+   "motion": "pan_left",
+   "image_instruction": "鱗の中に硫化鉄の結晶が固定されていく様子のマクロCG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S035",
+   "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "chapter_id": "C07",
+   "narration_text": "自動車が排ガスを浄化するように、スケーリーフットは生命活動に伴う廃物を処理している。しかも、処理の結果できあがったものは、外からの攻撃にも強い装甲である。",
+   "motion": "pan_down",
+   "image_instruction": "熱水噴出孔のそばで暮らすスケーリーフットの全身像。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S036",
+   "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+   "chapter_id": "C07",
+   "narration_text": "鉄の鎧とは、単なる防具ではなく、共生生活から生まれた解毒の仕組みでもあるのだ。\n\n捕食者から身を守る強固な装甲は、この仕組みの副次的な恩恵だった可能性がある。",
+   "motion": "zoom_in",
+   "image_instruction": "鉄の鎧の質感を捉えた、スケーリーフットのクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S037",
+   "chapter": "第8章｜巻貝とは思えない体の中身",
+   "chapter_id": "C08",
+   "narration_text": "2015年、研究チームはスケーリーフットの体内を断層画像から立体的に再構成し、解剖学的な特徴を調べた。\n\nまず目を引くのが心臓だ。\n\n心臓が体全体の体積の約4パーセントを占めている。",
+   "motion": "static",
+   "image_instruction": "断層画像から再構成された、スケーリーフット体内の立体CG（文字なし）。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.0,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S038",
+   "chapter": "第8章｜巻貝とは思えない体の中身",
+   "chapter_id": "C08",
+   "narration_text": "人間の心臓は体に占める割合がおよそ0.3パーセントなので、体積に対する割合で比較すると13倍以上になる。",
+   "motion": "pan_right",
+   "image_instruction": "体内で際立って大きな心臓を示す、透視風の概念CG（文字なし）。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 7.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S039",
+   "chapter": "第8章｜巻貝とは思えない体の中身",
+   "chapter_id": "C08",
+   "narration_text": "ところが、ここまで大きな心臓を持ちながら、神経系の構造には高度に集中した脳のようなものがほとんど見当たらない。\n\nさらに、消化器官も大幅に縮小している。",
+   "motion": "zoom_out",
+   "image_instruction": "簡略化された神経系と消化器官を示す、体内の透視風CG（文字なし）。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.1,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S040",
+   "chapter": "第8章｜巻貝とは思えない体の中身",
+   "chapter_id": "C08",
+   "narration_text": "動物が生きるために重要そうな器官が簡略化され、逆に心臓だけが際立って発達しているのだ。\n\nこの巻貝は何を基準に体の構造を変えてきたのか。",
+   "motion": "pan_up",
+   "image_instruction": "大きな心臓を持つスケーリーフットの全身と体内透視の合成風CG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 9.9,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S041",
+   "chapter": "第8章｜巻貝とは思えない体の中身",
+   "chapter_id": "C08",
+   "narration_text": "その理由を知るには、スケーリーフットが何を食べているかを理解する必要がある。",
+   "motion": "zoom_in",
+   "image_instruction": "スケーリーフットの頭部と口まわりのクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 5.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S042",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "chapter_id": "C09",
+   "narration_text": "成長したスケーリーフットは、普通の巻貝のように外から餌を食べて栄養を得る必要がない。\n\nその代わり、食道腺と呼ばれる巨大な器官の中に、数十億ともされる共生細菌を住まわせている。",
+   "motion": "pan_right",
+   "image_instruction": "体内の巨大な食道腺を示す、透視風の概念CG（文字なし）。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.9,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S043",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "chapter_id": "C09",
+   "narration_text": "この細菌は熱水に含まれる硫化水素を酸化してエネルギーを獲得し、そのエネルギーを利用して有機物を作り出す。スケーリーフットは細菌が作った栄養に頼って生きているのだ。",
+   "motion": "zoom_out",
+   "image_instruction": "化学反応のエネルギーで淡く光る細菌の微視的イメージ。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S044",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "chapter_id": "C09",
+   "narration_text": "植物が太陽の光を利用して栄養を作る光合成に対して、こちらは化学反応のエネルギーを利用して有機物を合成する。化学合成と呼ばれる仕組みである。",
+   "motion": "pan_left",
+   "image_instruction": "熱水噴出孔の岩を覆うバクテリアマット（微生物の膜）。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.3,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S045",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "chapter_id": "C09",
+   "narration_text": "巨大な心臓も、この共生細菌への酸素や硫化水素の供給に関わっていると考えられている。\n\n餌を探し回る必要がなければ、食事のために発達した器官の重要性は下がる。",
+   "motion": "pan_down",
+   "image_instruction": "バクテリアマットに囲まれた熱水域で暮らすスケーリーフット。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.4,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S046",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "chapter_id": "C09",
+   "narration_text": "むしろ、栄養を作ってくれる細菌のための場所を確保し、そこへ必要な物質を運ぶ方が重要になる。\n\n研究者のユリア・シグワルト博士は、この関係を細菌を乗せて走るタクシーになぞらえている。",
+   "motion": "zoom_in",
+   "image_instruction": "スケーリーフットの全身像、共生の穏やかな雰囲気。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S047",
+   "chapter": "第9章｜食事を共生細菌に任せた動物",
+   "chapter_id": "C09",
+   "narration_text": "殻も、鉄の鱗も、巨大な心臓も、体内の細菌との共生から理解できる。\n\nどちらがどちらを養っているのか、少し分からなくなってくる。",
+   "motion": "static",
+   "image_instruction": "殻・鉄の鱗・体のつながりが分かるスケーリーフットのクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 9.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S048",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "chapter_id": "C10",
+   "narration_text": "2020年、スケーリーフットの全ゲノムが解読された。",
+   "motion": "pan_right",
+   "image_instruction": "深海の闇に浮かぶDNA二重らせんの概念イメージ（文字なし）。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 3.9,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S049",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "chapter_id": "C10",
+   "narration_text": "鱗や殻といった硬い組織の形成に関わる遺伝子を他の生物と比較すると、その仕組みの起源は約5億4,000万年前、カンブリア爆発の時代にまでさかのぼることが示唆された。",
+   "motion": "zoom_out",
+   "image_instruction": "カンブリア紀の海を泳ぐ古代生物たち（アノマロカリスなど）。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.2,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S050",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "chapter_id": "C10",
+   "narration_text": "これはスケーリーフットという種が当時から姿を変えずに存在していたという意味ではない。\n\n遠い祖先から受け継いだ遺伝子の使い方を変えることで、現在の特異な外見が生まれたと考えられるのだ。",
+   "motion": "pan_up",
+   "image_instruction": "古代の海に多様な生物が泳ぐ、進化の広がりを感じさせる全景。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S051",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "chapter_id": "C10",
+   "narration_text": "また、材料を作る方法そのものにも注目が集まっている。\n\n人間が鉄鉱石から鉄を取り出すとき、溶鉱炉では摂氏1,500度を超えるような高温を利用する。",
+   "motion": "zoom_in",
+   "image_instruction": "高温で溶けた鉄が流れる溶鉱炉のイメージ（人物の顔はなし）。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S052",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "chapter_id": "C10",
+   "narration_text": "もちろん金属の鉄を取り出すことと、硫化鉄の粒子を作ることは同じではない。だが、スケーリーフットは生きた体の中で、わずかなエネルギーを使って硬い鉱物の粒子を形成している。",
+   "motion": "pan_right",
+   "image_instruction": "鱗の表面に硫化鉄のナノ粒子が形成される微視的CG。科学CG風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.6,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S053",
+   "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+   "chapter_id": "C10",
+   "narration_text": "その殻の構造や鉱物を作る仕組みには、防弾装備をはじめとする新素材への応用の可能性が指摘されている。",
+   "motion": "zoom_out",
+   "image_instruction": "衝撃に強い積層構造を持つ先端素材のクローズアップ。実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 7.3,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S054",
+   "chapter": "第11章｜鉄壁の鎧でも守れないもの",
+   "chapter_id": "C11",
+   "narration_text": "2019年7月18日。スケーリーフットは、IUCN、国際自然保護連合のレッドリストに絶滅危惧種として掲載された。\n\n深海採掘の脅威によって絶滅危惧種と評価された最初の動物である。",
+   "motion": "pan_left",
+   "image_instruction": "深海底に近づく採掘機械の影、脅威を感じさせる暗いイメージ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.0,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S055",
+   "chapter": "第11章｜鉄壁の鎧でも守れないもの",
+   "chapter_id": "C11",
+   "narration_text": "当時の評価で、確認されていた生息地は世界でわずか3か所。生息が確認された範囲は、すべて合わせてもサッカー場3面分に満たないほどだった。",
+   "motion": "pan_down",
+   "image_instruction": "熱水噴出孔の小さな生息地に集まるスケーリーフットのコロニー。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.0,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S056",
+   "chapter": "第11章｜鉄壁の鎧でも守れないもの",
+   "chapter_id": "C11",
+   "narration_text": "熱水噴出孔の周辺には、銅や銀、レアアースなどの価値ある鉱物が存在する。\n\n皮肉な話だ。スケーリーフットにとって鎧を作り、生き延びるために欠かせない鉱物が、人間にとっても手に入れたい資源なのである。",
+   "motion": "zoom_in",
+   "image_instruction": "海底に眠る鉱物資源（金属光沢のある鉱石）のクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 14.4,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S057",
+   "chapter": "第11章｜鉄壁の鎧でも守れないもの",
+   "chapter_id": "C11",
+   "narration_text": "深海採掘によって熱水域の環境が失われれば、そこに特化して進化してきた生物も失われるおそれがある。\n\nどれほど頑丈な殻を持っていても、住む場所そのものがなくなれば、身を守ることはできない。",
+   "motion": "static",
+   "image_instruction": "採掘で土煙が舞い濁っていく深海底のイメージ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.7,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S058",
+   "chapter": "エピローグ",
+   "chapter_id": "C12",
+   "narration_text": "深海の過酷な環境で発見された、鉄の鎧をまとう小さな巻貝。\n\nその鎧は外敵から身を守るだけではなく、共生細菌の代謝によって生じる物質を処理する仕組みでもあった。",
+   "motion": "pan_right",
+   "image_instruction": "熱水噴出孔のそばで静かに佇むスケーリーフット、穏やかな深海。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 11.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S059",
+   "chapter": "エピローグ",
+   "chapter_id": "C12",
+   "narration_text": "自分で餌を食べることさえ、細菌が栄養を作るという方法に置き換えてしまった。\n\n生物の強さとは、どんな環境でも単独で生きられることではない。",
+   "motion": "zoom_out",
+   "image_instruction": "微生物の淡い光に包まれるスケーリーフットのイメージ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 10.0,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S060",
+   "chapter": "エピローグ",
+   "chapter_id": "C12",
+   "narration_text": "スケーリーフットにとっての強さとは、周囲の環境や他の生き物を、自らが生きる仕組みの中に取り込むことだったのだ。\n\n進化した生き物を見て、私たちはすぐに何が発達したかを考える。",
+   "motion": "pan_up",
+   "image_instruction": "チューブワームやエビが集まる熱水域の生態系の全景。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 12.8,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S061",
+   "chapter": "エピローグ",
+   "chapter_id": "C12",
+   "narration_text": "だが、何を持たなくてよくなったのかという視点から眺めると、その生き方はまた違って見える。\n\n鉄の鎧を持つ巻貝と、その体の中で暮らす細菌。私たちはどこまでを一匹の生き物と呼ぶべきなのか。",
+   "motion": "zoom_in",
+   "image_instruction": "スケーリーフットの穏やかなクローズアップ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 13.5,
+   "image_count": 1
+  },
+  {
+   "scene_id": "S062",
+   "chapter": "エピローグ",
+   "chapter_id": "C12",
+   "narration_text": "今夜も、当たり前がひとつ減りました。",
+   "motion": "pan_right",
+   "image_instruction": "遠景の熱水噴出孔と小さな巻貝、静謐な深海の夜のイメージ。深海の実写風シネマティック。文字・数字・ロゴなし、人物の顔アップなし、主題は上部〜中央、下端は暗め。",
+   "search_query": "",
+   "estimated_duration_seconds": 2.7,
+   "image_count": 1
+  }
+ ],
+ "timeline": [
+  "C00",
+  "S001",
+  "S002",
+  "S003",
+  "S004",
+  "C01",
+  "S005",
+  "S006",
+  "S007",
+  "S008",
+  "S009",
+  "C02",
+  "S010",
+  "S011",
+  "S012",
+  "S013",
+  "C03",
+  "S014",
+  "S015",
+  "S016",
+  "S017",
+  "C04",
+  "S018",
+  "S019",
+  "S020",
+  "S021",
+  "S022",
+  "C05",
+  "S023",
+  "S024",
+  "S025",
+  "S026",
+  "S027",
+  "C06",
+  "S028",
+  "S029",
+  "S030",
+  "S031",
+  "C07",
+  "S032",
+  "S033",
+  "S034",
+  "S035",
+  "S036",
+  "C08",
+  "S037",
+  "S038",
+  "S039",
+  "S040",
+  "S041",
+  "C09",
+  "S042",
+  "S043",
+  "S044",
+  "S045",
+  "S046",
+  "S047",
+  "C10",
+  "S048",
+  "S049",
+  "S050",
+  "S051",
+  "S052",
+  "S053",
+  "C11",
+  "S054",
+  "S055",
+  "S056",
+  "S057",
+  "C12",
+  "S058",
+  "S059",
+  "S060",
+  "S061",
+  "S062"
+ ],
+ "validation": {
+  "scene_count": 62,
+  "chapter_count": 13,
+  "body_exact_match": true,
+  "body_sha256": "04b39ba3aafc5b77f0334666183f60b92c5ad1430901f60a46229d234bce2099",
+  "motion_no_three_consecutive": true,
+  "estimated_total_seconds": 704.4,
+  "duration_note": "文字数比例による設計上の概算。VOICEVOX未合成。",
+  "chapter_summary": [
+   {
+    "chapter": "プロローグ",
+    "scene_count": 4,
+    "first_scene": "S001",
+    "last_scene": "S004"
+   },
+   {
+    "chapter": "第1章｜深海で見つかった黒い巻貝",
+    "scene_count": 5,
+    "first_scene": "S005",
+    "last_scene": "S009"
+   },
+   {
+    "chapter": "第2章｜世界で唯一の鉄をまとう巻貝",
+    "scene_count": 4,
+    "first_scene": "S010",
+    "last_scene": "S013"
+   },
+   {
+    "chapter": "第3章｜硬さだけではない殻の三層構造",
+    "scene_count": 4,
+    "first_scene": "S014",
+    "last_scene": "S017"
+   },
+   {
+    "chapter": "第4章｜カニのハサミにも耐える殻",
+    "scene_count": 5,
+    "first_scene": "S018",
+    "last_scene": "S022"
+   },
+   {
+    "chapter": "第5章｜海底で鉄の鎧を作る方法",
+    "scene_count": 5,
+    "first_scene": "S023",
+    "last_scene": "S027"
+   },
+   {
+    "chapter": "第6章｜鎧を必要とした深海の捕食者",
+    "scene_count": 4,
+    "first_scene": "S028",
+    "last_scene": "S031"
+   },
+   {
+    "chapter": "第7章｜鉄の鎧は体の中の毒を処理する",
+    "scene_count": 5,
+    "first_scene": "S032",
+    "last_scene": "S036"
+   },
+   {
+    "chapter": "第8章｜巻貝とは思えない体の中身",
+    "scene_count": 5,
+    "first_scene": "S037",
+    "last_scene": "S041"
+   },
+   {
+    "chapter": "第9章｜食事を共生細菌に任せた動物",
+    "scene_count": 6,
+    "first_scene": "S042",
+    "last_scene": "S047"
+   },
+   {
+    "chapter": "第10章｜太古の遺伝子と鉄を作る技術",
+    "scene_count": 6,
+    "first_scene": "S048",
+    "last_scene": "S053"
+   },
+   {
+    "chapter": "第11章｜鉄壁の鎧でも守れないもの",
+    "scene_count": 4,
+    "first_scene": "S054",
+    "last_scene": "S057"
+   },
+   {
+    "chapter": "エピローグ",
+    "scene_count": 5,
+    "first_scene": "S058",
+    "last_scene": "S062"
+   }
+  ]
+ }
+}
