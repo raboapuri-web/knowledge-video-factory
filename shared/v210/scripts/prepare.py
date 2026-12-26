@@ -222,6 +222,28 @@ def main():
     src=src.replace('    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(final)])',
                     '    main=out/"' + VID + '-main.mp4"\n    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(main)])\n    endcard=out/"end-card.mp4"\n    run(["ffmpeg","-y","-loglevel","error","-loop","1","-framerate","30","-i",str(ROOT.parent/"assets"/"end_card.png"),"-f","lavfi","-i","anullsrc=channel_layout=mono:sample_rate=48000","-t","20","-vf","scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p","-r","30","-fps_mode","cfr","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-ar","48000","-ac","1","-shortest","-movflags","+faststart",str(endcard)])\n    endcard_concat=out/"concat-with-endcard.txt"\n    endcard_concat.write_text("file \'"+str(main.resolve())+"\'\\nfile \'"+str(endcard.resolve())+"\'\\n",encoding="utf-8")\n    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(endcard_concat),"-c","copy","-movflags","+faststart",str(final)])');
     src=src.replace('"chapter_card_count":len(card_thumbs),','"chapter_card_count":len(card_thumbs),"end_card_duration_seconds":20,')
+    # Chapter stream-copy can accumulate sub-frame duration rounding. Anchor the
+    # final motion window to the actual end of the main video's video stream,
+    # not the nominal narration timeline (which can overlap the static end card).
+    src=replace_required(src,
+        "    continuous_motion_qa=audit_30fps_motion(final,timeline)",
+        """    main_video=json.loads(subprocess.check_output(
+        ["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=start_time,duration","-of","json",str(main)],text=True))["streams"][0]
+    main_video_end=float(main_video["start_time"])+float(main_video["duration"])
+    motion_timeline=[dict(item) for item in timeline]
+    last_motion_scene=motion_timeline[-1]
+    nominal_end=float(last_motion_scene["end"])
+    offset=main_video_end-nominal_end
+    if abs(offset)>0.5:
+        raise RuntimeError(f"Final scene video/timeline discrepancy exceeds 0.5s: {offset:.6f}s")
+    last_motion_scene["start"]+=offset
+    last_motion_scene["end"]+=offset
+    continuous_motion_qa=audit_30fps_motion(final,motion_timeline)
+    continuous_motion_qa["final_scene_sampling_alignment"]={
+        "scene_id":last_motion_scene["scene"],"nominal_end_seconds":round(nominal_end,6),
+        "actual_main_video_end_seconds":round(main_video_end,6),"offset_seconds":round(offset,6)
+    }""",
+        "align final-scene motion QA to actual main video end")
     (RUNTIME/"scripts/finalize.py").write_text(src,encoding="utf-8")
     print(json.dumps({"runtime":f"shared/{VID}/runtime","scenes":n,"chapters":len(CHAPTERS)},ensure_ascii=False))
 
